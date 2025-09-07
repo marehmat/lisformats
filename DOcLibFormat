@@ -1,0 +1,161 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/v2/row-formatting.schema.json",
+  "hideSelection": true,
+  "hideColumnHeader": true,
+  "rowFormatter": {
+    "elmType": "div",
+    "style": {
+      "display": "flex",
+      "flex-direction": "column",
+      "text-align": "left",
+      "background-color": "#f8f8f8",
+      "margin-bottom": "7px",
+      "border-radius": "4px",
+      "box-shadow": "0 1px 3px rgba(0,0,0,0.1)",
+      "width": "96%"
+    },
+    "children": [
+      {
+        "elmType": "div",
+        "style": {
+          "display": "flex",
+          "padding": "14px",
+          "align-items": "flex-start",
+          "justify-content": "flex-start",
+          "width": "100%"
+        },
+        "children": [
+          {
+            "elmType": "div",
+            "style": {
+              "display": "flex",
+              "align-items": "flex-start",
+              "flex": "1"
+            },
+            "children": [
+              {
+                "elmType": "div",
+                "attributes": {
+                  "iconName": "=if(startsWith([$ContentTypeId], '0x0120'), 'FolderHorizontal', if(indexOf([$FileLeafRef], '.doc') >= 0, 'WordDocument', if(indexOf([$FileLeafRef], '.xls') >= 0, 'ExcelDocument', if(indexOf([$FileLeafRef], '.ppt') >= 0, 'PowerPointDocument', if(indexOf([$FileLeafRef], '.pdf') >= 0, 'PDF', 'Page')))))"
+                },
+                "style": {
+                  "font-size": "20px",
+                  "margin-right": "10px",
+                  "margin-left": "10px",
+                  "color": "#505050"
+                }
+              },
+              {
+                "elmType": "div",
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column"
+                },
+                "children": [
+                  {
+                    "elmType": "div",
+                    "txtContent": "=if(indexOf([$FileLeafRef], '.') >= 0, substring([$FileLeafRef], 0, indexOf([$FileLeafRef], '.')), [$FileLeafRef])",
+                    "style": {
+                      "font-size": "16px",
+                      "font-weight": "600",
+                      "color": "#333",
+                      "margin-bottom": "4px"
+                    }
+                  },
+                  {
+                    "elmType": "div",
+                    "style": {
+                      "display": "flex",
+                      "flex-direction": "row",
+                      "align-items": "center"
+                    },
+                    "children": [
+                      {
+                        "elmType": "div",
+                        "txtContent": "='Last updated: ' + toLocaleDateString([$Modified])",
+                        "style": {
+                          "font-size": "12px",
+                          "color": "#666"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "txtContent": "=if(startsWith([$ContentTypeId], '0x0120'),'','FileType: ')",
+                        "style": {
+                          "font-size": "12px",
+                          "color": "#666",
+                          "margin-left": "20px"
+                        }
+                      },
+                      {
+                        "elmType": "div",
+                        "visible": "=if(startsWith([$ContentTypeId], '0x0120'), false, true)",
+                        "txtContent": "=if(startsWith([$ContentTypeId], '0x0120'),'', replace([$FileLeafRef],substring([$FileLeafRef],0,indexOf([$FileLeafRef], '.')),'')",
+                        "style": {
+                          "font-size": "14px",
+                          "color": "#666",
+                          "margin-left": "3px",
+                          "font-weight": "600"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "elmType": "div",
+            "style": {
+              "display": "flex",
+              "align-items": "flex-start",
+              "justify-content": "flex-start"
+            },
+            "children": [
+              {
+                "elmType": "button",
+                "attributes": {
+                  "class": "ms-fontColor-themePrimary ms-fontColor-themeDarker--hover"
+                },
+                "customRowAction": {
+                  "action": "defaultClick"
+                },
+                "style": {
+                  "border": "none",
+                  "background-color": "transparent",
+                  "cursor": "pointer",
+                  "display": "flex",
+                  "align-items": "flex-start",
+                  "justify-content": "flex-start",
+                  "font-size": "13px",
+                  "font-weight": "500",
+                  "padding": "0"
+                },
+                "children": [
+                  {
+                    "elmType": "span",
+                    "txtContent": "=if(startsWith([$ContentTypeId], '0x0120'), 'View Folder', 'View File')",
+                    "style": {
+                      "margin-right": "4px",
+                      "text-align": "left"
+                    }
+                  },
+                  {
+                    "elmType": "span",
+                    "attributes": {
+                      "iconName": "ChevronRight"
+                    },
+                    "style": {
+                      "font-size": "20px",
+                      "margin-right": "10px"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
